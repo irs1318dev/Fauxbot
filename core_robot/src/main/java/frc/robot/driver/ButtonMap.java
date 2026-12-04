@@ -45,6 +45,18 @@ public class ButtonMap implements IButtonMap
             //     AnalogAxis.XBONE_LSX,
             //     ElectronicsConstants.INVERT_XBONE_LEFT_Y_AXIS,
             //     0.1),
+            new AnalogOperationDescription(
+                 AnalogOperation.LeftMotorPower,
+                 UserInputDevice.Driver,
+                 AnalogAxis.XBONE_LSX,
+                 ElectronicsConstants.INVERT_XBONE_LEFT_X_AXIS,
+                 0.1),
+            new AnalogOperationDescription(
+                 AnalogOperation.RightMotorPower,
+                 UserInputDevice.Driver,
+                 AnalogAxis.XBONE_RSX,
+                 ElectronicsConstants.INVERT_XBONE_RIGHT_X_AXIS,
+                 0.1),
         };
 
     public static DigitalOperationDescription[] DigitalOperationSchema = new DigitalOperationDescription[]
@@ -55,6 +67,16 @@ public class ButtonMap implements IButtonMap
             //     UserInputDevice.Driver,
             //     UserInputDeviceButton.XBONE_A_BUTTON,
             //     ButtonType.Toggle),
+            new DigitalOperationDescription(
+                 DigitalOperation.LifterPowerUp,
+                 UserInputDevice.Driver,
+                 UserInputDeviceButton.XBONE_A_BUTTON,
+                 ButtonType.Toggle),
+            new DigitalOperationDescription(
+                 DigitalOperation.LifterPowerDown,
+                 UserInputDevice.Driver,
+                 UserInputDeviceButton.XBONE_B_BUTTON,
+                 ButtonType.Toggle),
         };
 
     public static MacroOperationDescription[] MacroSchema = new MacroOperationDescription[]
@@ -71,6 +93,13 @@ public class ButtonMap implements IButtonMap
             //         AnalogOperation.ExampleOne,
             //         DigitalOperation.ExampleA,
             //     }),
+            new MacroOperationDescription(
+                 MacroOperation.GoIntoForkliftMode,
+                 UserInputDevice.Driver,
+                 UserInputDeviceButton.XBONE_RIGHT_BUTTON,
+                 EnumSet.of(OperationContext.General),
+                 ButtonType.Click,
+                 () -> new SetOperationContextTask(OperationContext.Forklift)),
         };
 
     @Override

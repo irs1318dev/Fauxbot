@@ -8,8 +8,8 @@ public enum AnalogOperation implements IOperation
     ExampleTwo,
 
     // Forklift operations: 
-    leftMotorPower,
-    rightMotorPower,
+    LeftMotorPower,
+    RightMotorPower,
     // Printer operations:
 
     // Shooter operations:

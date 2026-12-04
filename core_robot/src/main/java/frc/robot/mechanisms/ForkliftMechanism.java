@@ -37,8 +37,8 @@ public class ForkliftMechanism implements IMechanism
 
     @Override
     public void update(RobotMode mode) {
-        double leftPower = this.driver.getAnalog(AnalogOperation.leftMotorPower);
-        double rightPower = this.driver.getAnalog(AnalogOperation.rightMotorPower);
+        double leftPower = this.driver.getAnalog(AnalogOperation.LeftMotorPower);
+        double rightPower = this.driver.getAnalog(AnalogOperation.RightMotorPower);
         this.driveLeftMotor.set(leftPower);
         this.driveRightMotor.set(rightPower);
 
