@@ -25,8 +25,8 @@ public class ForkliftMechanism implements IMechanism
     public ForkliftMechanism(IDriver driver, IRobotProvider provider)
     {
         this.driver = driver;
-        this.driveLeftMotor = provider.getTalon(0);
-        this.driveRightMotor = provider.getTalon(1);
+        this.leftMotor = provider.getTalon(0);
+        this.rightMotor = provider.getTalon(1);
         this.lifter = provider.getDoubleSolenoid(null, 7, 8);
     }
 
@@ -37,7 +37,7 @@ public class ForkliftMechanism implements IMechanism
 
     @Override
     public void update(RobotMode mode) {
-        double leftPower = this.driver.getAnalog(AnalogOperation.LeftMotorPower);
+        /* double leftPower = this.driver.getAnalog(AnalogOperation.LeftMotorPower);
         double rightPower = this.driver.getAnalog(AnalogOperation.RightMotorPower);
         this.driveLeftMotor.set(leftPower);
         this.driveRightMotor.set(rightPower);
@@ -47,12 +47,21 @@ public class ForkliftMechanism implements IMechanism
         } else if (this.driver.getDigital(DigitalOperation.LifterPowerUp)) {
             this.lifter.set(DoubleSolenoidValue.Forward);
         }
+        */
+        if (this.driver.getDigital(DigitalOperation.LifterPowerUp)) {
+            this.lifter.set(DoubleSolenoidValue.Forward);
+        }
+        if (this.driver.getDigital(DigitalOperation.LifterPowerDown)) {
+            this.lifter.set(DoubleSolenoidValue.Reverse);
+        }
+        this.leftMotor.set(this.driver.getAnalog(AnalogOperation.LeftMotorPower));
+        this.rightMotor.set(this.driver.getAnalog(AnalogOperation.RightMotorPower));
     }
 
     @Override
     public void stop() {
-        this.driveLeftMotor.set(0);
-        this.driveRightMotor.set(0);
+        this.leftMotor.set(0.0);
+        this.rightMotor.set(0.0);
         this.lifter.set(DoubleSolenoidValue.Off);
     }
     

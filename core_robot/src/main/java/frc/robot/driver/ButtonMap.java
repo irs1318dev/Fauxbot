@@ -1,7 +1,7 @@
 package frc.robot.driver;
 
 import javax.inject.Singleton;
-// import java.util.EnumSet;
+import java.util.EnumSet;
 
 import frc.lib.driver.*;
 import frc.lib.driver.buttons.*;
@@ -49,12 +49,14 @@ public class ButtonMap implements IButtonMap
                  AnalogOperation.LeftMotorPower,
                  UserInputDevice.Driver,
                  AnalogAxis.XBONE_LSX,
+                 EnumSet.of(OperationContext.Forklift),
                  ElectronicsConstants.INVERT_XBONE_LEFT_X_AXIS,
                  0.1),
             new AnalogOperationDescription(
                  AnalogOperation.RightMotorPower,
                  UserInputDevice.Driver,
                  AnalogAxis.XBONE_RSX,
+                 EnumSet.of(OperationContext.Forklift),
                  ElectronicsConstants.INVERT_XBONE_RIGHT_X_AXIS,
                  0.1),
         };
@@ -71,12 +73,14 @@ public class ButtonMap implements IButtonMap
                  DigitalOperation.LifterPowerUp,
                  UserInputDevice.Driver,
                  UserInputDeviceButton.XBONE_A_BUTTON,
-                 ButtonType.Toggle),
+                 EnumSet.of(OperationContext.Forklift),
+                 ButtonType.Simple),
             new DigitalOperationDescription(
                  DigitalOperation.LifterPowerDown,
                  UserInputDevice.Driver,
                  UserInputDeviceButton.XBONE_B_BUTTON,
-                 ButtonType.Toggle),
+                 EnumSet.of(OperationContext.Forklift),
+                 ButtonType.Simple),
         };
 
     public static MacroOperationDescription[] MacroSchema = new MacroOperationDescription[]
