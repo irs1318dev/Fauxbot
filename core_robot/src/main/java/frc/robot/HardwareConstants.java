@@ -15,4 +15,11 @@ public class HardwareConstants
     public static final double ELEVATOR_FLOOR_THREE_HEIGHT = 100.0;
     public static final double ELEVATOR_FLOOR_FOUR_HEIGHT = 150.0;
     public static final double ELEVATOR_FLOOR_FIVE_HEIGHT = 200.0;
+
+    //================================================= Printer ======================================================
+
+    public static final int PRINTER_TOPLEFT_X = 0;
+    public static final int PRINTER_TOPLEFT_Y = 0;
+    public static final int PRINTER_BOTTOMRIGHT_X = 200;
+    public static final int PRINTER_BOTTOMRIGHT_Y = 200;
 }

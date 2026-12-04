@@ -12,4 +12,6 @@ public enum MacroOperation implements IOperation
     SetForkliftContext,
     SetGarageDoorContext,
     SetElevatorContext,
+    SetPrinterContext,
+    SetShooterContext,
 }

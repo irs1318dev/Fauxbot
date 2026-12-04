@@ -1,14 +1,12 @@
 package frc.robot.driver.mechanisms;
 
 import javax.inject.Singleton;
-import javax.management.timer.Timer;
 
 import com.google.inject.Inject;
 
 import frc.lib.controllers.PIDHandler;
 import frc.lib.driver.IDriver;
 import frc.lib.mechanisms.IMechanism;
-import frc.lib.robotprovider.IAnalogInput;
 import frc.lib.robotprovider.IEncoder;
 import frc.lib.robotprovider.IMotor;
 import frc.lib.robotprovider.IRobotProvider;

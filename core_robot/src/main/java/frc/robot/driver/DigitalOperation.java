@@ -26,5 +26,11 @@ public enum DigitalOperation implements IOperation
 
     // Printer operations:
 
+    PrinterPenDown,
+    PrinterPenUp,
+
     // Shooter operations:
+
+    ShooterSpinButton,
+    ShooterFireButton,
 }

@@ -53,12 +53,26 @@ public class ButtonMap implements IButtonMap
                 ElectronicsConstants.INVERT_XBONE_LEFT_Y_AXIS,
                 0.1),
             new AnalogOperationDescription(
-                AnalogOperation.DriveTrainRight,
+                AnalogOperation.PrinterXMotorPosition,
+                UserInputDevice.Driver,
+                AnalogAxis.XBONE_LT,
+                EnumSet.of(OperationContext.Printer),
+                ElectronicsConstants.INVERT_XBONE_LEFT_Y_AXIS,
+                0.1),
+            new AnalogOperationDescription(
+                AnalogOperation.PrinterYMotorPosition,
+                UserInputDevice.Driver,
+                AnalogAxis.XBONE_RT,
+                EnumSet.of(OperationContext.Printer),
+                ElectronicsConstants.INVERT_XBONE_LEFT_Y_AXIS,
+                0.1),
+            new AnalogOperationDescription(
+                AnalogOperation.ShooterHoodAnglePosition,
                 UserInputDevice.Driver,
                 AnalogAxis.XBONE_RSX,
-                EnumSet.of(OperationContext.Forklift),
+                EnumSet.of(OperationContext.Shooter),
                 ElectronicsConstants.INVERT_XBONE_LEFT_Y_AXIS,
-                0.1)
+                0.1),
         };
 
     public static DigitalOperationDescription[] DigitalOperationSchema = new DigitalOperationDescription[]
@@ -69,7 +83,7 @@ public class ButtonMap implements IButtonMap
             //     UserInputDevice.Driver,
             //     UserInputDeviceButton.XBONE_A_BUTTON,
             //     ButtonType.Toggle),
-            new DigitalOperationDescription(
+            /*new DigitalOperationDescription(
                 DigitalOperation.ForkliftUp,
                 UserInputDevice.Driver,
                 UserInputDeviceButton.XBONE_LEFT_BUTTON,
@@ -116,6 +130,30 @@ public class ButtonMap implements IButtonMap
                 UserInputDevice.Driver,
                 UserInputDeviceButton.XBONE_START_BUTTON,
                 EnumSet.of(OperationContext.Elevator),
+                ButtonType.Click),*/
+            new DigitalOperationDescription(
+                DigitalOperation.PrinterPenDown,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_X_BUTTON,
+                EnumSet.of(OperationContext.Printer),
+                ButtonType.Click),
+            new DigitalOperationDescription(
+                DigitalOperation.PrinterPenUp,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_Y_BUTTON,
+                EnumSet.of(OperationContext.Printer),
+                ButtonType.Click),
+            new DigitalOperationDescription(
+                DigitalOperation.ShooterFireButton,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_A_BUTTON,
+                EnumSet.of(OperationContext.Shooter),
+                ButtonType.Click),
+            new DigitalOperationDescription(
+                DigitalOperation.ShooterSpinButton,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_B_BUTTON,
+                EnumSet.of(OperationContext.Shooter),
                 ButtonType.Click),
         };
 
@@ -154,6 +192,20 @@ public class ButtonMap implements IButtonMap
                 EnumSet.of(OperationContext.General),
                 ButtonType.Toggle,
                 () -> new SetOperationContextTask(OperationContext.Elevator)),
+            new MacroOperationDescription(
+                MacroOperation.SetPrinterContext,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_RIGHT_BUTTON,
+                EnumSet.of(OperationContext.General),
+                ButtonType.Toggle,
+                () -> new SetOperationContextTask(OperationContext.Printer)),
+            new MacroOperationDescription(
+                MacroOperation.SetShooterContext,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_START_BUTTON,
+                EnumSet.of(OperationContext.General),
+                ButtonType.Toggle,
+                () -> new SetOperationContextTask(OperationContext.Shooter)),
         };
 
     @Override

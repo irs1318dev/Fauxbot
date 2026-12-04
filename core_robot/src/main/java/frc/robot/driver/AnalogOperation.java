@@ -14,5 +14,10 @@ public enum AnalogOperation implements IOperation
 
     // Printer operations:
 
+    PrinterXMotorPosition,
+    PrinterYMotorPosition,
+
     // Shooter operations:
+
+    ShooterHoodAnglePosition,
 }

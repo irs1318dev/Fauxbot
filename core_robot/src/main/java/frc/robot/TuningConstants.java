@@ -62,4 +62,13 @@ public class TuningConstants
     //================================================== Shooter ==============================================================
 
     //================================================== Printer ==============================================================
+
+    public static double PRINTER_MOTOR_KP = 0.01;
+    public static double PRINTER_MOTOR_KI = 0.0;
+    public static double PRINTER_MOTOR_KD = 0.0;
+    public static double PRINTER_MOTOR_KF = 0.0;
+    public static double PRINTER_INVERT_INPUT = -1.0;
+    public static double PRINTER_OFFSET_INPUT = 1.0;
+    public static double PRINTER_MULTIPLY_INPUT = 100.0;
+
 }

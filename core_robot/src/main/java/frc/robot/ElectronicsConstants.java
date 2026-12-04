@@ -73,7 +73,21 @@ public class ElectronicsConstants
 
     //================================================== Forklift =======================================================
 
+    public static final int PRINTER_XMOTOR_CANID = 0;
+    public static final int PRINTER_YMOTOR_CANID = 1;
+    public static final int PRINTER_PEN_SOLENOID_FORWARD_PCMCHANNEL = 7;
+    public static final int PRINTER_PEN_SOLENOID_REVERSE_PCMCHANNEL = 8;
+    public static final int PRINTER_XMOTOR_PIDSLOT = 0;
+    public static final int PRINTER_YMOTOR_PIDSLOT = 1;
+
     //================================================== Shooter =======================================================
+
+    public static final int SHOOTER_HOODMOTOR_CANID = 0;
+    public static final int SHOOTER_FLYWHEELMOTOR_CANID = 1;
+    public static final int SHOOTER_KICKERSOLENOID_FORWARD_PCMCHANNEL = 7;
+    public static final int SHOOTER_KICKERSOLENOID_REVERSE_PCMCHANNEL = 8;
+    public static final int SHOOTER_HOODMOTOR_PIDSLOT = 0;
+    public static final int SHOOTER_FLYWHEELMOTOR_PIDSLOT = 1;
 
     //================================================== Printer =======================================================
 }
