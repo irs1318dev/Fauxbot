@@ -18,6 +18,12 @@ public enum DigitalOperation implements IOperation
 
     // Elevator operations:
 
+    ElevatorButton1,
+    ElevatorButton2,
+    ElevatorButton3,
+    ElevatorButton4,
+    ElevatorButton5,
+
     // Printer operations:
 
     // Shooter operations:

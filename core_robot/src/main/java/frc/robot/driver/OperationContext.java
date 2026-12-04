@@ -5,7 +5,8 @@ public enum OperationContext
     General,
     Awesome,
     Forklift,
-    GarageDoor;
+    GarageDoor,
+    Elevator;
 
     public static OperationContext getDefault()
     {

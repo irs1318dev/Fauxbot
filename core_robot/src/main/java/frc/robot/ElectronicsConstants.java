@@ -60,6 +60,10 @@ public class ElectronicsConstants
 
     //================================================== Elevator ==========================================================
 
+    public static final int ELEVATOR_MOTOR_PWM_CHANNEL = 0;
+    public static final int ELEVATOR_ENCODER_SENSOR_IO_CHANNEL_A = 0;
+    public static final int ELEVATOR_ENCODER_SENSOR_IO_CHANNEL_B = 1;
+
     //================================================== Forklift =======================================================
 
     public static final int FORKLIFT_LEFT_MOTOR_PWM_CHANNEL = 0;

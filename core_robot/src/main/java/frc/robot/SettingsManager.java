@@ -7,6 +7,7 @@ import com.google.inject.Injector;
 
 import frc.lib.mechanisms.IMechanism;
 import frc.lib.robotprovider.*;
+import frc.robot.driver.mechanisms.ElevatorMechanism;
 import frc.robot.driver.mechanisms.ForkliftMechanism;
 import frc.robot.driver.mechanisms.GarageDoorMechanism;
 
@@ -16,7 +17,8 @@ public class SettingsManager
     {
         List<IMechanism> mechanismList = new ArrayList<IMechanism>();
         //mechanismList.add(injector.getInstance(ForkliftMechanism.class));
-        mechanismList.add(injector.getInstance(GarageDoorMechanism.class));
+        //mechanismList.add(injector.getInstance(GarageDoorMechanism.class));
+        mechanismList.add(injector.getInstance(ElevatorMechanism.class));
         return mechanismList;
     }
 

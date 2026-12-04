@@ -50,6 +50,14 @@ public class TuningConstants
     public static final double GARAGE_DOOR_CLOSING_POWER = -1.0;
 
     //================================================== Elevator ==============================================================
+    
+    public static double ELEVATOR_MOTOR_KP = 1.0;
+    public static double ELEVATOR_MOTOR_KI = 0.0;
+    public static double ELEVATOR_MOTOR_KD = 0.1;
+    public static double ELEVATOR_MOTOR_KF = 0.0;
+    public static double ELEVATOR_MOTOR_KS = 1.0;
+    public static double ELEVATOR_MOTOR_MIN_POWER = -1.0;
+    public static double ELEVATOR_MOTOR_MAX_POWER = 1.0;
 
     //================================================== Shooter ==============================================================
 

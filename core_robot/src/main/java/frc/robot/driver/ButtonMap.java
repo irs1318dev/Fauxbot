@@ -87,6 +87,36 @@ public class ButtonMap implements IButtonMap
                 UserInputDeviceButton.XBONE_LEFT_BUTTON,
                 EnumSet.of(OperationContext.GarageDoor),
                 ButtonType.Click),
+            new DigitalOperationDescription(
+                DigitalOperation.ElevatorButton1,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_A_BUTTON,
+                EnumSet.of(OperationContext.Elevator),
+                ButtonType.Click),
+            new DigitalOperationDescription(
+                DigitalOperation.ElevatorButton2,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_B_BUTTON,
+                EnumSet.of(OperationContext.Elevator),
+                ButtonType.Click),
+            new DigitalOperationDescription(
+                DigitalOperation.ElevatorButton3,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_X_BUTTON,
+                EnumSet.of(OperationContext.Elevator),
+                ButtonType.Click),
+            new DigitalOperationDescription(
+                DigitalOperation.ElevatorButton4,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_Y_BUTTON,
+                EnumSet.of(OperationContext.Elevator),
+                ButtonType.Click),
+            new DigitalOperationDescription(
+                DigitalOperation.ElevatorButton5,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_START_BUTTON,
+                EnumSet.of(OperationContext.Elevator),
+                ButtonType.Click),
         };
 
     public static MacroOperationDescription[] MacroSchema = new MacroOperationDescription[]
@@ -106,17 +136,24 @@ public class ButtonMap implements IButtonMap
             new MacroOperationDescription(
                 MacroOperation.SetForkliftContext,
                 UserInputDevice.Driver,
-                UserInputDeviceButton.XBONE_A_BUTTON,
+                UserInputDeviceButton.XBONE_LEFT_STICK_BUTTON,
                 EnumSet.of(OperationContext.General),
                 ButtonType.Toggle,
                 () -> new SetOperationContextTask(OperationContext.Forklift)),
             new MacroOperationDescription(
                 MacroOperation.SetGarageDoorContext,
                 UserInputDevice.Driver,
-                UserInputDeviceButton.XBONE_B_BUTTON,
+                UserInputDeviceButton.XBONE_RIGHT_STICK_BUTTON,
                 EnumSet.of(OperationContext.General),
                 ButtonType.Toggle,
                 () -> new SetOperationContextTask(OperationContext.GarageDoor)),
+            new MacroOperationDescription(
+                MacroOperation.SetElevatorContext,
+                UserInputDevice.Driver,
+                UserInputDeviceButton.XBONE_LEFT_BUTTON,
+                EnumSet.of(OperationContext.General),
+                ButtonType.Toggle,
+                () -> new SetOperationContextTask(OperationContext.Elevator)),
         };
 
     @Override
