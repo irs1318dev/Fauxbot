@@ -17,8 +17,8 @@ import frc.robot.driver.DigitalOperation;
 public class ForkliftMechanism implements IMechanism 
 {
     private final IDriver driver;
-    private final IMotor driveLeftMotor;
-    private final IMotor driveRightMotor;
+    private final IMotor leftMotor;
+    private final IMotor rightMotor;
     private final IDoubleSolenoid lifter;
 
     @Inject 
@@ -37,17 +37,16 @@ public class ForkliftMechanism implements IMechanism
 
     @Override
     public void update(RobotMode mode) {
-        /* double leftPower = this.driver.getAnalog(AnalogOperation.LeftMotorPower);
+        double leftPower = this.driver.getAnalog(AnalogOperation.LeftMotorPower);
         double rightPower = this.driver.getAnalog(AnalogOperation.RightMotorPower);
-        this.driveLeftMotor.set(leftPower);
-        this.driveRightMotor.set(rightPower);
+        this.leftMotor.set(leftPower);
+        this.rightMotor.set(rightPower);
 
         if (this.driver.getDigital(DigitalOperation.LifterPowerDown)) {
             this.lifter.set(DoubleSolenoidValue.Reverse);
         } else if (this.driver.getDigital(DigitalOperation.LifterPowerUp)) {
             this.lifter.set(DoubleSolenoidValue.Forward);
         }
-        */
         if (this.driver.getDigital(DigitalOperation.LifterPowerUp)) {
             this.lifter.set(DoubleSolenoidValue.Forward);
         }
