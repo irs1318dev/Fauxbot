@@ -13,15 +13,15 @@ import frc.lib.robotprovider.RobotMode;
 import frc.robot.driver.AnalogOperation;
 import frc.robot.driver.DigitalOperation;
 
-@Singleton 
-public class ForkliftMechanism implements IMechanism 
+@Singleton
+public class ForkliftMechanism implements IMechanism
 {
     private final IDriver driver;
     private final IMotor leftMotor;
     private final IMotor rightMotor;
     private final IDoubleSolenoid lifter;
 
-    @Inject 
+    @Inject
     public ForkliftMechanism(IDriver driver, IRobotProvider provider)
     {
         this.driver = driver;
@@ -31,37 +31,35 @@ public class ForkliftMechanism implements IMechanism
     }
 
     @Override
-    public void readSensors() {
+    public void readSensors()
+    {
 
     }
 
     @Override
-    public void update(RobotMode mode) {
+    public void update(RobotMode mode)
+    {
         double leftPower = this.driver.getAnalog(AnalogOperation.LeftMotorPower);
         double rightPower = this.driver.getAnalog(AnalogOperation.RightMotorPower);
         this.leftMotor.set(leftPower);
         this.rightMotor.set(rightPower);
 
-        if (this.driver.getDigital(DigitalOperation.LifterPowerDown)) {
-            this.lifter.set(DoubleSolenoidValue.Reverse);
-        } else if (this.driver.getDigital(DigitalOperation.LifterPowerUp)) {
-            this.lifter.set(DoubleSolenoidValue.Forward);
-        }
-        if (this.driver.getDigital(DigitalOperation.LifterPowerUp)) {
-            this.lifter.set(DoubleSolenoidValue.Forward);
-        }
-        if (this.driver.getDigital(DigitalOperation.LifterPowerDown)) {
+        if (this.driver.getDigital(DigitalOperation.LifterPowerDown))
+        {
             this.lifter.set(DoubleSolenoidValue.Reverse);
         }
-        this.leftMotor.set(this.driver.getAnalog(AnalogOperation.LeftMotorPower));
-        this.rightMotor.set(this.driver.getAnalog(AnalogOperation.RightMotorPower));
+        else if (this.driver.getDigital(DigitalOperation.LifterPowerUp))
+        {
+            this.lifter.set(DoubleSolenoidValue.Forward);
+        }
     }
 
     @Override
-    public void stop() {
+    public void stop()
+    {
         this.leftMotor.set(0.0);
         this.rightMotor.set(0.0);
         this.lifter.set(DoubleSolenoidValue.Off);
     }
-    
+
 }

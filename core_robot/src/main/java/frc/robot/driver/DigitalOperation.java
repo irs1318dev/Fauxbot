@@ -8,7 +8,7 @@ public enum DigitalOperation implements IOperation
     ExampleB,
 
     // GarageDoor operations:
-
+    Button,
     // Forklift operations: 
     LifterPowerUp,
     LifterPowerDown,
