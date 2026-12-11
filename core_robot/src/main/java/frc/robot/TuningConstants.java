@@ -61,9 +61,18 @@ public class TuningConstants
 
     //================================================== Shooter ==============================================================
 
+    public static double SHOOTER_HOODMOTOR_KP = 1.0;
+    public static double SHOOTER_HOODMOTOR_KI = 0.0;
+    public static double SHOOTER_HOODMOTOR_KD = 0.0;
+    public static double SHOOTER_HOODMOTOR_KF = 0.0;
+    public static double SHOOTER_FLYWHEELMOTOR_KP = 0.12;
+    public static double SHOOTER_FLYWHEELMOTOR_KI = 0.0;
+    public static double SHOOTER_FLYWHEELMOTOR_KD = 0.0;
+    public static double SHOOTER_FLYWHEELMOTOR_KF = 0.12;
+    
     //================================================== Printer ==============================================================
 
-    public static double PRINTER_MOTOR_KP = 0.01;
+    public static double PRINTER_MOTOR_KP = 1.0;
     public static double PRINTER_MOTOR_KI = 0.0;
     public static double PRINTER_MOTOR_KD = 0.0;
     public static double PRINTER_MOTOR_KF = 0.0;

@@ -45,7 +45,7 @@ public class ButtonMap implements IButtonMap
             //     AnalogAxis.XBONE_LSX,
             //     ElectronicsConstants.INVERT_XBONE_LEFT_Y_AXIS,
             //     0.1),
-            new AnalogOperationDescription(
+            /*new AnalogOperationDescription(
                 AnalogOperation.DriveTrainLeft,
                 UserInputDevice.Driver,
                 AnalogAxis.XBONE_LSX,
@@ -65,14 +65,14 @@ public class ButtonMap implements IButtonMap
                 AnalogAxis.XBONE_RT,
                 EnumSet.of(OperationContext.Printer),
                 ElectronicsConstants.INVERT_XBONE_LEFT_Y_AXIS,
-                0.1),
+                0.1),*/
             new AnalogOperationDescription(
                 AnalogOperation.ShooterHoodAnglePosition,
                 UserInputDevice.Driver,
                 AnalogAxis.XBONE_RSX,
                 EnumSet.of(OperationContext.Shooter),
                 ElectronicsConstants.INVERT_XBONE_LEFT_Y_AXIS,
-                0.1),
+                0.1)
         };
 
     public static DigitalOperationDescription[] DigitalOperationSchema = new DigitalOperationDescription[]
@@ -130,7 +130,7 @@ public class ButtonMap implements IButtonMap
                 UserInputDevice.Driver,
                 UserInputDeviceButton.XBONE_START_BUTTON,
                 EnumSet.of(OperationContext.Elevator),
-                ButtonType.Click),*/
+                ButtonType.Click),
             new DigitalOperationDescription(
                 DigitalOperation.PrinterPenDown,
                 UserInputDevice.Driver,
@@ -142,7 +142,7 @@ public class ButtonMap implements IButtonMap
                 UserInputDevice.Driver,
                 UserInputDeviceButton.XBONE_Y_BUTTON,
                 EnumSet.of(OperationContext.Printer),
-                ButtonType.Click),
+                ButtonType.Click),*/
             new DigitalOperationDescription(
                 DigitalOperation.ShooterFireButton,
                 UserInputDevice.Driver,
@@ -154,7 +154,7 @@ public class ButtonMap implements IButtonMap
                 UserInputDevice.Driver,
                 UserInputDeviceButton.XBONE_B_BUTTON,
                 EnumSet.of(OperationContext.Shooter),
-                ButtonType.Click),
+                ButtonType.Toggle),
         };
 
     public static MacroOperationDescription[] MacroSchema = new MacroOperationDescription[]
@@ -171,7 +171,7 @@ public class ButtonMap implements IButtonMap
             //         AnalogOperation.ExampleOne,
             //         DigitalOperation.ExampleA,
             //     }),
-            new MacroOperationDescription(
+            /*new MacroOperationDescription(
                 MacroOperation.SetForkliftContext,
                 UserInputDevice.Driver,
                 UserInputDeviceButton.XBONE_LEFT_STICK_BUTTON,
@@ -198,7 +198,7 @@ public class ButtonMap implements IButtonMap
                 UserInputDeviceButton.XBONE_RIGHT_BUTTON,
                 EnumSet.of(OperationContext.General),
                 ButtonType.Toggle,
-                () -> new SetOperationContextTask(OperationContext.Printer)),
+                () -> new SetOperationContextTask(OperationContext.Printer)),*/
             new MacroOperationDescription(
                 MacroOperation.SetShooterContext,
                 UserInputDevice.Driver,

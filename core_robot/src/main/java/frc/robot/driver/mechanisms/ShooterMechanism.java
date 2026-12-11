@@ -15,6 +15,9 @@ import frc.lib.robotprovider.RobotMode;
 import frc.lib.robotprovider.TalonSRXControlMode;
 import frc.lib.robotprovider.TalonSRXFeedbackDevice;
 import frc.robot.ElectronicsConstants;
+import frc.robot.TuningConstants;
+import frc.robot.driver.AnalogOperation;
+import frc.robot.driver.DigitalOperation;
 
 @Singleton 
 public class ShooterMechanism implements IMechanism {
@@ -36,8 +39,20 @@ public class ShooterMechanism implements IMechanism {
 
         this.hoodMotor.setControlMode(TalonSRXControlMode.Position);
         this.hoodMotor.setSensorType(TalonSRXFeedbackDevice.QuadEncoder);
+        this.hoodMotor.setPIDF(
+            TuningConstants.SHOOTER_HOODMOTOR_KP,
+            TuningConstants.SHOOTER_HOODMOTOR_KI,
+            TuningConstants.SHOOTER_HOODMOTOR_KD,
+            TuningConstants.SHOOTER_HOODMOTOR_KF,
+            0);
         this.flywheelMotor.setControlMode(TalonSRXControlMode.Velocity);
         this.flywheelMotor.setSensorType(TalonSRXFeedbackDevice.QuadEncoder);
+        this.flywheelMotor.setPIDF(
+            TuningConstants.SHOOTER_FLYWHEELMOTOR_KP,
+            TuningConstants.SHOOTER_FLYWHEELMOTOR_KI,
+            TuningConstants.SHOOTER_FLYWHEELMOTOR_KD,
+            TuningConstants.SHOOTER_FLYWHEELMOTOR_KF,
+            1);
     }
 
     @Override
@@ -47,7 +62,19 @@ public class ShooterMechanism implements IMechanism {
 
     @Override
     public void update(RobotMode mode) {
-        
+        this.hoodMotor.set((this.driver.getAnalog(AnalogOperation.ShooterHoodAnglePosition) + 1) * 45);
+        if (this.driver.getDigital(DigitalOperation.ShooterSpinButton)) {
+            this.flywheelMotor.set(200);
+        }
+        else {
+            this.flywheelMotor.set(0);
+        }
+        if (this.driver.getDigital(DigitalOperation.ShooterFireButton)) {
+            this.kickerSolenoid.set(DoubleSolenoidValue.Forward);
+        }
+        else {
+            this.kickerSolenoid.set(DoubleSolenoidValue.Reverse);
+        }
     }
 
     @Override
