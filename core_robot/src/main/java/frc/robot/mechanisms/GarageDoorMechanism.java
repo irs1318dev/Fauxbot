@@ -5,6 +5,7 @@ import com.google.inject.Singleton;
 
 import frc.lib.driver.IDriver;
 import frc.lib.mechanisms.IMechanism;
+import frc.lib.robotprovider.DoubleSolenoidValue;
 import frc.lib.robotprovider.IDigitalInput;
 import frc.lib.robotprovider.IMotor;
 import frc.lib.robotprovider.IRobotProvider;
@@ -25,6 +26,8 @@ public class GarageDoorMechanism implements IMechanism
     private boolean garageDoorOpen;
     private boolean garageDoorClosed;
     private boolean garageDoorBlocked;
+    private boolean garageDoorOpening;
+    private boolean garageDoorClosing;
     
     @Inject
     public GarageDoorMechanism(IDriver driver, IRobotProvider provider)
@@ -40,7 +43,8 @@ public class GarageDoorMechanism implements IMechanism
         this.garageDoorClosed = true;
         this.garageDoorOpen = false;
         this.garageDoorBlocked = false;
-
+        this.garageDoorOpening = false;
+        this.garageDoorClosing = false;
     }
 
     @Override
@@ -54,7 +58,16 @@ public class GarageDoorMechanism implements IMechanism
     @Override
     public void update(RobotMode mode)
     {
-        
+        if (this.driver.getDigital(DigitalOperation.GarageButton) && this.garageDoorClosed == true)
+        {
+            this.garageDoorOpening = true;
+            this.garageDoorClosed = false;
+            this.motor.set(1);
+        }
+        if (this.garageDoorOpening == true && this.garageDoorOpen == true)
+        {
+            
+        }
     }
 
     @Override
